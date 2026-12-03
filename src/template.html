@@ -60,6 +60,8 @@ footer .btn{pointer-events:auto;padding:9px 18px;font-size:15px;box-shadow:0 2px
 .map i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px}
 kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:12px}
 .end .card{text-align:center}
+.mastery{cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:3px 12px;background:#fff;color:var(--ink);user-select:none}.mastery.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chip small{opacity:.7}
 .touchhint{display:none}
 @media(hover:none){.touchhint{display:block;text-align:center}.kbdhint{display:none}}
 .cols{display:block}
@@ -94,7 +96,7 @@ kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-
 <header>
   <div class="top">
     <div class="brand">面试卡片 <span style="font-weight:400;font-size:13px;color:var(--mute)">前端 · 全栈 · AI Agent</span></div>
-    <div class="btns"><button class="btn" id="fStar">只看标星</button><button class="btn" id="fMore">未问过</button><button class="btn" id="shuffle">打乱</button></div>
+    <div class="btns"><button class="btn" id="fStar">只看标星</button><button class="btn" id="fMore">未问过</button><button class="btn" id="shuffle">打乱</button><button class="btn" id="learn">自学模式</button></div>
   </div>
   <div class="chapters" id="chapters"></div>
   <div class="bar"><i id="bar"></i></div>
@@ -137,7 +139,7 @@ function secHTML(q,i){
 const lockHTML=(i,next)=>`<div class="sec locked ${next?'next':''}" data-a="more" data-i="${i}"><h4>${['考什么','L1 · 说清楚','L2 · 有案例','L3 · 有取舍','好回答信号 / 红旗'][i]}</h4></div>`;
 const unwrap=h=>{const d=document.createElement('div');d.innerHTML=h;return d};
 function cardHTML(q,idx,total){
-  const c=chMap[q.ch],s=st(q.id),step=s.step||0;
+  const c=chMap[q.ch],s=st(q.id),step=LEARN?5:(s.step||0);
   let secs='';for(let i=0;i<5;i++)secs+=i<step?secHTML(q,i):lockHTML(i,i===step);
   const done=step>=5;
   return `<div class="swiper-slide" data-id="${q.id}"><div class="card">
@@ -148,8 +150,8 @@ function cardHTML(q,idx,total){
       <div class="ask">${esc(q.ask)}</div>
       <button class="more ${done?'done':''}" data-a="more">${done?'已展开全部':'继续深聊 ▸ '+STEPS[step]}</button>
       <div class="tools">
-        <div class="score">候选人表现：${[1,2,3,4,5].map(n=>`<b class="${s.score===n?'on':''}" data-a="score" data-n="${n}">${n}</b>`).join('')}<span class="hide-m" style="margin-left:6px">1 背书 · 3 有案例 · 5 有洞察</span></div>
-        <textarea data-a="note" placeholder="记录他的原话 / 追问 / 红旗…">${esc(s.note||'')}</textarea>
+        <div class="score"><span class="mastery ${s.done?'on':''}" data-a="done">${s.done?'✓ 已掌握':'○ 标为已掌握'}</span>　${LEARN?'自评：':'候选人表现：'}${[1,2,3,4,5].map(n=>`<b class="${s.score===n?'on':''}" data-a="score" data-n="${n}">${n}</b>`).join('')}<span class="hide-m" style="margin-left:6px">1 背书 · 3 有案例 · 5 有洞察</span></div>
+        <textarea data-a="note" placeholder="${LEARN?'我的理解 / 答不上来的点 / 要补的资料…':'记录他的原话 / 追问 / 红旗…'}">${esc(s.note||'')}</textarea>
       </div>
       <div class="hint touchhint">👆 左右滑动切题 · 双击空白处深聊下一层</div>
       <div class="hint hide-m kbdhint"><kbd>←</kbd><kbd>→</kbd> 切题　<kbd>空格</kbd> 深聊下一层　<kbd>S</kbd> 标星　<kbd>1</kbd>-<kbd>5</kbd> 打分</div>
@@ -175,7 +177,7 @@ function introHTML(){
 }
 function endHTML(){return `<div class="swiper-slide end"><div class="card"><h2>到底了</h2><div class="ask">回到「标星」筛选，看一眼你的面试单；或到每题的评分里复盘候选人。</div><button class="more" id="exportBtn">导出本次面试记录（Markdown）</button></div></div>`}
 
-let swiper;
+let swiper;let LEARN=store.get('learn',false);
 function visible(){
   return order.filter(id=>{const s=st(id);
     if(filters.star&&!s.star)return false;
@@ -197,7 +199,7 @@ function onChange(){
   const id=curId(),ids=visible(),n=swiper.activeIndex;
   const el=swiper.slides[n];if(el)el.scrollTop=0;
   document.getElementById('cnt').textContent=id?`${ids.indexOf(id)+1} / ${ids.length}`:(n===0?'开始':'结束');
-  const asked=ids.filter(i=>st(i).asked).length;
+  const asked=ids.filter(i=>LEARN?st(i).done:st(i).asked).length;
   document.getElementById('bar').style.width=(ids.length?asked/ids.length*100:0)+'%';
   const chId=id?byId[id].ch:0;
   document.querySelectorAll('.chip').forEach(c=>{const on=+c.dataset.ch===chId;c.classList.toggle('cur',on);c.style.background=on?chMap[chId].color:''});
@@ -206,9 +208,10 @@ function onChange(){
 }
 function jumpChapter(ch){const ids=visible();const first=ids.find(i=>byId[i].ch===ch);if(first)swiper.slideTo(ids.indexOf(first)+1)}
 function mkChapters(){
-  document.getElementById('chapters').innerHTML=CHAPTERS.map(c=>`<span class="chip" data-ch="${c.id}">${c.id} ${c.name}</span>`).join('');
+  document.getElementById('chapters').innerHTML=CHAPTERS.map(c=>{const qs=QUESTIONS.filter(q=>q.ch===c.id),d=qs.filter(q=>st(q.id).done).length;return `<span class="chip" data-ch="${c.id}">${c.id} ${c.name}${LEARN?` <small>${d}/${qs.length}</small>`:''}</span>`}).join('');
 }
 function more(slide){
+  if(LEARN)return;
   const id=slide.dataset.id,q=byId[id],s=st(id);const step=s.step||0;if(step>=5)return;
   const box=slide.querySelector('.secs'),old=box.children[step];
   const frag=unwrap(secHTML(q,step));
@@ -226,6 +229,7 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('chip')){jumpChapter(+t.dataset.ch);return}
   const el=t.closest('[data-a]'),a=el&&el.dataset.a;
   if(a==='more')more(slide);
+  if(a==='done'){const s=st(slide.dataset.id);s.done=!s.done;save();el.classList.toggle('on',s.done);el.textContent=s.done?'✓ 已掌握':'○ 标为已掌握';const cur=curId();mkChapters();onChange()}
   if(a==='star'){const s=st(slide.dataset.id);s.star=!s.star;save();el.classList.toggle('on',s.star)}
   if(a==='score'){const s=st(slide.dataset.id),n=+el.dataset.n;s.score=s.score===n?0:n;save();slide.querySelectorAll('[data-a=score]').forEach(b=>b.classList.toggle('on',+b.dataset.n===s.score))}
   if(t.id==='exportBtn')exportMd();
@@ -235,6 +239,8 @@ document.getElementById('prev').onclick=()=>swiper.slidePrev();
 document.getElementById('next').onclick=()=>swiper.slideNext();
 document.getElementById('fStar').onclick=function(){filters.star=!filters.star;this.classList.toggle('on',filters.star);render(curId())};
 document.getElementById('fMore').onclick=function(){filters.unasked=!filters.unasked;this.classList.toggle('on',filters.unasked);render()};
+const lb=document.getElementById('learn');lb.classList.toggle('on',LEARN);
+lb.onclick=()=>{LEARN=!LEARN;store.set('learn',LEARN);lb.classList.toggle('on',LEARN);mkChapters();render(curId())};
 document.getElementById('shuffle').onclick=()=>{order=order.slice().sort(()=>Math.random()-.5);render()};
 document.addEventListener('keydown',e=>{
   if(/TEXTAREA|INPUT/.test(e.target.tagName))return;
@@ -244,6 +250,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(id)more(slide)}
   else if(e.key==='ArrowDown'&&id){slide.scrollBy({top:200,behavior:'smooth'})}
   else if(e.key==='ArrowUp'&&id){slide.scrollBy({top:-200,behavior:'smooth'})}
+  else if((e.key==='d'||e.key==='D')&&id){slide.querySelector('[data-a=done]').click()}
   else if((e.key==='s'||e.key==='S')&&id){slide.querySelector('[data-a=star]').click()}
   else if(/^[1-5]$/.test(e.key)&&id){slide.querySelector(`[data-a=score][data-n="${e.key}"]`).click()}
 });
