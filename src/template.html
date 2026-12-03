@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>前端 · 全栈 · AI Agent 面试卡片</title>
+<style>/*__SWIPER_CSS__*/</style>
+<style>
+:root{--bg:#f5efe3;--card:#fffdf8;--ink:#2b2a27;--mute:#8a8372;--line:#e7dfcf;--acc:#b5532a;--ok:#2f7d4f;--bad:#b3362e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Helvetica Neue",sans-serif;display:flex;flex-direction:column}
+header{padding:10px 14px 6px;border-bottom:1px solid var(--line);background:var(--bg)}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{line-height:1.3;font-family:Georgia,"Songti SC",serif;font-weight:700;font-size:17px}
+.btns{display:flex;gap:6px}
+.btn{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+.btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chapters{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.chapters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip.cur{color:#fff;border-color:transparent}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.swiper{flex:1;width:100%;min-height:0}
+.swiper-slide{overflow-y:auto;padding:14px 14px 90px;-webkit-overflow-scrolling:touch}
+.card{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;box-shadow:0 6px 24px rgba(80,60,20,.07)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
+.pill{color:#fff;border-radius:99px;padding:1px 10px;font-size:12px}
+.star{font-size:22px;cursor:pointer;color:#c9c0ac;user-select:none}
+.star.on{color:#e6a817}
+h2{font-family:Georgia,"Songti SC",serif;font-size:21px;margin:10px 0 12px;line-height:1.4}
+.ask{background:#faf3e6;border-left:4px solid var(--acc);padding:12px 14px;border-radius:8px;font-size:17px;line-height:1.75}
+.sec{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec h4{margin:0;padding:7px 12px;font-size:13px;letter-spacing:.5px;color:#fff}
+.sec .b{padding:10px 14px;font-size:15px}
+.sec .b p{margin:4px 0}
+.why h4{background:#8a8372}.l1 h4{background:#2a6fb5}.l2 h4{background:#7a4fb0}.l3 h4{background:#b5532a}
+.good h4{background:var(--ok)}.red h4{background:var(--bad)}
+.fq{font-weight:600}
+.hear{color:#5b5546;font-size:14px;margin-top:6px}
+.hear:before{content:"听什么：";color:var(--ok);font-weight:600}
+ul{margin:4px 0;padding-left:20px}
+.more{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:15px;cursor:pointer}
+.more.done{background:#d8cfbb;color:#6b6556;cursor:default}
+.tools{margin-top:14px;display:grid;gap:8px}
+.score{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.score b{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:#fff}
+.score b.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+textarea{width:100%;min-height:64px;border:1px dashed var(--line);border-radius:10px;padding:8px;font:inherit;font-size:14px;background:#fffdf8;resize:vertical}
+footer{z-index:20;pointer-events:none;position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}
+footer .btn{pointer-events:auto;padding:9px 18px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.cnt{align-self:center;font-size:13px;color:var(--mute);min-width:70px;text-align:center}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+.intro .card h2{font-size:25px}
+.map{display:grid;gap:6px;margin-top:10px}
+.map div{display:flex;gap:8px;align-items:baseline;font-size:14.5px;cursor:pointer;padding:6px 8px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.map i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px}
+kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:12px}
+.end .card{text-align:center}
+.touchhint{display:none}
+@media(hover:none){.touchhint{display:block;text-align:center}.kbdhint{display:none}}
+.cols{display:block}
+.sec.locked{animation:none;background:#f7f1e4;border-style:dashed;margin-top:10px;cursor:pointer}
+.sec.locked h4{background:transparent!important;color:var(--mute);padding:10px 14px;font-size:14px;display:flex;justify-content:space-between}
+.sec.locked h4:after{content:"🔒";font-size:12px}
+.sec.next{border-color:var(--acc);border-style:solid}
+.sec.next h4{color:var(--acc)}
+.sec.next h4:after{content:"点击解锁 ▸"}
+.rt{font-size:12.5px;color:var(--mute);margin:14px 0 2px;letter-spacing:1px}
+@media(min-width:900px){
+  .swiper-slide{padding:18px 28px 90px}
+  .card{max-width:1240px;padding:28px 32px;min-height:calc(100% - 8px)}
+  .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;margin-top:6px;align-items:start}
+  .cols .left{position:sticky;top:0}
+  .rt{margin-top:0}
+  h2{font-size:30px}
+  .ask{font-size:20px;line-height:1.8;padding:16px 20px}
+  .sec .b{font-size:16.5px;padding:14px 18px}
+  .sec h4{font-size:14px;padding:8px 16px}
+  .more{font-size:17px;padding:14px}
+  textarea{min-height:140px;font-size:15px}
+  .score b{width:36px;height:36px;font-size:15px}
+  .score{font-size:14px}
+  .hint{text-align:left}
+}
+@media(max-width:560px){.card{padding:16px 14px}h2{font-size:19px}.ask{font-size:16px}.hide-m{display:none}}
+@media print{header,footer,.more,.tools{display:none}.swiper,.swiper-wrapper{display:block!important;height:auto!important;transform:none!important}.swiper-slide{width:auto!important;height:auto!important;page-break-after:always}.sec{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">面试卡片 <span style="font-weight:400;font-size:13px;color:var(--mute)">前端 · 全栈 · AI Agent</span></div>
+    <div class="btns"><button class="btn" id="fStar">只看标星</button><button class="btn" id="fMore">未问过</button><button class="btn" id="shuffle">打乱</button></div>
+  </div>
+  <div class="chapters" id="chapters"></div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<div class="swiper" id="sw"><div class="swiper-wrapper" id="wrap"></div></div>
+<footer>
+  <button class="btn" id="prev">← 上一题</button>
+  <span class="cnt" id="cnt"></span>
+  <button class="btn" id="next">下一题 →</button>
+</footer>
+
+<script>/*__SWIPER_JS__*/</script>
+<script>/*__QUESTIONS__*/</script>
+<script>
+const LS='iv-cards-v1-';
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(LS+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(LS+k,JSON.stringify(v))};
+QUESTIONS.forEach((q,i)=>q.id='q'+(i+1));
+let state=store.get('state',{});         // id -> {star,score,note,asked,step}
+let order=QUESTIONS.map(q=>q.id);
+let filters={star:false,unasked:false};
+const byId=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
+const chMap=Object.fromEntries(CHAPTERS.map(c=>[c.id,c]));
+const st=id=>state[id]||(state[id]={});
+const save=()=>store.set('state',state);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// 每题的揭示步骤：0 题目 → 1 考什么 → 2 L1 → 3 L2 → 4 L3 → 5 好/红旗
+const STEPS=['考什么','L1 说清楚','L2 有案例','L3 有取舍','好回答 / 红旗'];
+function secHTML(q,i){
+  const L=q.ladder;
+  const fq=(l,cls,tag)=>`<div class="sec ${cls}"><h4>${tag}</h4><div class="b"><p class="fq">${esc(l.q)}</p><p class="hear">${esc(l.hear)}</p></div></div>`;
+  return [
+    `<div class="sec why"><h4>考什么</h4><div class="b">${esc(q.why)}</div></div>`,
+    fq(L[0],'l1','L1 · 说清楚（看过资料的人也能答）'),
+    fq(L[1],'l2','L2 · 有案例（做过的人才答得出）'),
+    fq(L[2],'l3','L3 · 有取舍（真懂的人才答得出）'),
+    `<div class="sec good"><h4>好回答信号</h4><div class="b"><ul>${q.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="sec red"><h4>红旗</h4><div class="b"><ul>${q.red.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`
+  ][i];
+}
+const lockHTML=(i,next)=>`<div class="sec locked ${next?'next':''}" data-a="more" data-i="${i}"><h4>${['考什么','L1 · 说清楚','L2 · 有案例','L3 · 有取舍','好回答信号 / 红旗'][i]}</h4></div>`;
+const unwrap=h=>{const d=document.createElement('div');d.innerHTML=h;return d};
+function cardHTML(q,idx,total){
+  const c=chMap[q.ch],s=st(q.id),step=s.step||0;
+  let secs='';for(let i=0;i<5;i++)secs+=i<step?secHTML(q,i):lockHTML(i,i===step);
+  const done=step>=5;
+  return `<div class="swiper-slide" data-id="${q.id}"><div class="card">
+    <div class="meta"><span><span class="pill" style="background:${c.color}">第${c.id}层 · ${c.name}</span> <span class="hide-m">${idx+1}/${total}</span></span><span class="star ${s.star?'on':''}" data-a="star" title="标星加入我的面试单（S）">★</span></div>
+    <h2>${esc(q.title)}</h2>
+    <div class="cols">
+    <div class="left">
+      <div class="ask">${esc(q.ask)}</div>
+      <button class="more ${done?'done':''}" data-a="more">${done?'已展开全部':'继续深聊 ▸ '+STEPS[step]}</button>
+      <div class="tools">
+        <div class="score">候选人表现：${[1,2,3,4,5].map(n=>`<b class="${s.score===n?'on':''}" data-a="score" data-n="${n}">${n}</b>`).join('')}<span class="hide-m" style="margin-left:6px">1 背书 · 3 有案例 · 5 有洞察</span></div>
+        <textarea data-a="note" placeholder="记录他的原话 / 追问 / 红旗…">${esc(s.note||'')}</textarea>
+      </div>
+      <div class="hint touchhint">👆 左右滑动切题 · 双击空白处深聊下一层</div>
+      <div class="hint hide-m kbdhint"><kbd>←</kbd><kbd>→</kbd> 切题　<kbd>空格</kbd> 深聊下一层　<kbd>S</kbd> 标星　<kbd>1</kbd>-<kbd>5</kbd> 打分</div>
+    </div>
+    <div class="right"><div class="rt">深聊阶梯 · 由浅入深</div><div class="secs">${secs}</div></div>
+    </div>
+  </div></div>`;
+}
+function introHTML(){
+  const n=QUESTIONS.length;
+  return `<div class="swiper-slide intro"><div class="card">
+    <div class="meta"><span class="pill" style="background:var(--acc)">先读这一页</span></div>
+    <h2>用法：一次只聊一道题，聊到够深为止</h2>
+    <div class="ask">共 ${n} 题，按 8 层由浅入深。<b>不要追求问完，追问比换题有价值。</b>60 分钟面试，选 5–6 题，从不同层各取一题。</div>
+    <div class="sec why"><h4>每题的三层追问</h4><div class="b">
+      <p><b style="color:#2a6fb5">L1 说清楚</b>：看过资料就能答。只到这层 = 背书。</p>
+      <p><b style="color:#7a4fb0">L2 有案例</b>：「你真遇到过吗？具体报错/数字？」做过的人才答得出。</p>
+      <p><b style="color:#b5532a">L3 有取舍</b>：「为什么不用另一种？现在回头怎么改？」真懂的人才答得出。</p></div></div>
+    <div class="sec good"><h4>面试官守则</h4><div class="b"><ul><li>听到「我们」就追问「你具体负责哪部分」</li><li>不引导答案；沉默 10 秒是正常的</li><li>宁要「具体、有取舍、会认错」的 3 分，不要「流畅但空泛」的 4 分</li></ul></div></div>
+    <div class="sec why"><h4>八层地图（点击跳转）</h4><div class="b map">${CHAPTERS.map(c=>`<div data-ch="${c.id}"><i style="background:${c.color}"></i><span><b>${c.id} ${c.name}</b> · ${c.sub}</span></div>`).join('')}</div></div>
+    <div class="hint">思路参考开源题库：bicced/ai-engineer-interview-handbook、AkshayAshokCode/AI-Interview-Questions-and-Answers、amitshekhariitbhu/ai-engineering-interview-questions（本卡片题目为原创改编，强调追问而非背答案）</div>
+  </div></div>`;
+}
+function endHTML(){return `<div class="swiper-slide end"><div class="card"><h2>到底了</h2><div class="ask">回到「标星」筛选，看一眼你的面试单；或到每题的评分里复盘候选人。</div><button class="more" id="exportBtn">导出本次面试记录（Markdown）</button></div></div>`}
+
+let swiper;
+function visible(){
+  return order.filter(id=>{const s=st(id);
+    if(filters.star&&!s.star)return false;
+    if(filters.unasked&&s.asked)return false;
+    return true});
+}
+function render(keepId){
+  const ids=visible();
+  const wrap=document.getElementById('wrap');
+  wrap.innerHTML=introHTML()+ids.map((id,i)=>cardHTML(byId[id],i,ids.length)).join('')+endHTML();
+  if(swiper)swiper.destroy(true,true);
+  swiper=new Swiper('#sw',{speed:260,keyboard:false,touchStartPreventDefault:false,noSwipingSelector:'textarea,.score,button',resistanceRatio:.5});
+  swiper.on('slideChange',onChange);
+  const at=keepId?ids.indexOf(keepId)+1:0;
+  swiper.slideTo(Math.max(at,0),0);onChange();
+}
+function curId(){const el=swiper.slides[swiper.activeIndex];return el&&el.dataset.id}
+function onChange(){
+  const id=curId(),ids=visible(),n=swiper.activeIndex;
+  const el=swiper.slides[n];if(el)el.scrollTop=0;
+  document.getElementById('cnt').textContent=id?`${ids.indexOf(id)+1} / ${ids.length}`:(n===0?'开始':'结束');
+  const asked=ids.filter(i=>st(i).asked).length;
+  document.getElementById('bar').style.width=(ids.length?asked/ids.length*100:0)+'%';
+  const chId=id?byId[id].ch:0;
+  document.querySelectorAll('.chip').forEach(c=>{const on=+c.dataset.ch===chId;c.classList.toggle('cur',on);c.style.background=on?chMap[chId].color:''});
+  if(id){st(id).asked=true;save()}
+  const cur=document.querySelector('.chip.cur');if(cur){const c=document.getElementById('chapters');c.scrollTo({left:cur.offsetLeft-c.clientWidth/2+cur.clientWidth/2,behavior:'smooth'})};
+}
+function jumpChapter(ch){const ids=visible();const first=ids.find(i=>byId[i].ch===ch);if(first)swiper.slideTo(ids.indexOf(first)+1)}
+function mkChapters(){
+  document.getElementById('chapters').innerHTML=CHAPTERS.map(c=>`<span class="chip" data-ch="${c.id}">${c.id} ${c.name}</span>`).join('');
+}
+function more(slide){
+  const id=slide.dataset.id,q=byId[id],s=st(id);const step=s.step||0;if(step>=5)return;
+  const box=slide.querySelector('.secs'),old=box.children[step];
+  const frag=unwrap(secHTML(q,step));
+  if(step===4){const w=document.createElement('div');w.append(...frag.childNodes);old.replaceWith(w)}else old.replaceWith(...frag.childNodes);
+  s.step=step+1;save();
+  const nx=box.children[s.step];if(nx&&nx.classList.contains('locked'))nx.classList.add('next');
+  const b=slide.querySelector('.more');
+  if(s.step>=5){b.textContent='已展开全部';b.classList.add('done')}else b.textContent='继续深聊 ▸ '+STEPS[s.step];
+  {const e=box.children[step],r=e.getBoundingClientRect(),sr=slide.getBoundingClientRect();if(r.bottom>sr.bottom-80)slide.scrollBy({top:r.bottom-sr.bottom+100,behavior:'smooth'})}
+}
+document.addEventListener('click',e=>{
+  const t=e.target,slide=t.closest('.swiper-slide');
+  const m=t.closest('[data-ch]');
+  if(m&&!t.closest('.chip')){jumpChapter(+m.dataset.ch);return}
+  if(t.classList.contains('chip')){jumpChapter(+t.dataset.ch);return}
+  const el=t.closest('[data-a]'),a=el&&el.dataset.a;
+  if(a==='more')more(slide);
+  if(a==='star'){const s=st(slide.dataset.id);s.star=!s.star;save();el.classList.toggle('on',s.star)}
+  if(a==='score'){const s=st(slide.dataset.id),n=+el.dataset.n;s.score=s.score===n?0:n;save();slide.querySelectorAll('[data-a=score]').forEach(b=>b.classList.toggle('on',+b.dataset.n===s.score))}
+  if(t.id==='exportBtn')exportMd();
+});
+document.addEventListener('input',e=>{if(e.target.dataset.a==='note'){st(e.target.closest('.swiper-slide').dataset.id).note=e.target.value;save()}});
+document.getElementById('prev').onclick=()=>swiper.slidePrev();
+document.getElementById('next').onclick=()=>swiper.slideNext();
+document.getElementById('fStar').onclick=function(){filters.star=!filters.star;this.classList.toggle('on',filters.star);render(curId())};
+document.getElementById('fMore').onclick=function(){filters.unasked=!filters.unasked;this.classList.toggle('on',filters.unasked);render()};
+document.getElementById('shuffle').onclick=()=>{order=order.slice().sort(()=>Math.random()-.5);render()};
+document.addEventListener('keydown',e=>{
+  if(/TEXTAREA|INPUT/.test(e.target.tagName))return;
+  const slide=swiper.slides[swiper.activeIndex],id=curId();
+  if(e.key==='ArrowRight')swiper.slideNext();
+  else if(e.key==='ArrowLeft')swiper.slidePrev();
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(id)more(slide)}
+  else if(e.key==='ArrowDown'&&id){slide.scrollBy({top:200,behavior:'smooth'})}
+  else if(e.key==='ArrowUp'&&id){slide.scrollBy({top:-200,behavior:'smooth'})}
+  else if((e.key==='s'||e.key==='S')&&id){slide.querySelector('[data-a=star]').click()}
+  else if(/^[1-5]$/.test(e.key)&&id){slide.querySelector(`[data-a=score][data-n="${e.key}"]`).click()}
+});
+function exportMd(){
+  const lines=['# 面试记录\n'];
+  QUESTIONS.forEach(q=>{const s=state[q.id];if(!s||!(s.asked&&(s.score||s.note||s.star)))return;
+    lines.push(`## ${q.title}${s.star?' ★':''}\n- 层：${chMap[q.ch].name}\n- 评分：${s.score||'—'}\n- 笔记：${(s.note||'').replace(/\n/g,'\n  ')}\n`)});
+  const blob=new Blob([lines.join('\n')],{type:'text/markdown'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='面试记录.md';a.click();
+}
+let lastTap=0;
+document.addEventListener('touchend',e=>{
+  const t=e.target;if(t.closest('button,textarea,.score,.chip,.star,header,footer'))return;
+  const slide=t.closest('.swiper-slide');if(!slide||!slide.dataset.id)return;
+  const now=Date.now();
+  if(now-lastTap<320){more(slide);navigator.vibrate&&navigator.vibrate(8);lastTap=0}else lastTap=now;
+},{passive:true});
+mkChapters();render();
+</script>
+</body>
+</html>
